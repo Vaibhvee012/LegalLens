@@ -1,42 +1,47 @@
 
-import {
-  Search,
-  Bell,
-  ChevronDown,
-} from "lucide-react";
+import { Search, Bell, ChevronDown } from "lucide-react";
 
 function Topbar() {
   return (
-    <header className="sticky top-0 z-20 flex h-[76px] items-center justify-between border-b border-[#E5E5E5] bg-white px-6">
-
-      {/* Search */}
-      <div className="flex w-full max-w-[600px] items-center gap-3 rounded-lg border border-[#E5E5E5] bg-[#FAFAFA] px-4 py-3">
-        <Search size={18} className="text-gray-400" />
-
-        <input
-          type="text"
-          placeholder="Search documents, clauses, matters..."
-          className="w-full bg-transparent text-sm outline-none placeholder:text-gray-400"
-        />
+    <header className="flex h-20 items-center justify-between border-b border-[#E5E2DF] bg-white px-6 md:px-8">
+      <div>
+        <p className="text-xs text-gray-400">LegalLens Workspace</p>
+        <h2 className="mt-1 font-serif text-lg text-[#202020]">
+          Document Intelligence
+        </h2>
       </div>
 
-      {/* Actions */}
-      <div className="ml-6 flex shrink-0 items-center gap-4">
+      <div className="flex items-center gap-5">
+        <div className="hidden items-center gap-2 rounded-lg border border-gray-200 px-3 py-2 md:flex">
+          <Search size={17} className="text-gray-400" />
+          <input
+            type="text"
+            placeholder="Search documents..."
+            className="w-44 bg-transparent text-sm outline-none"
+          />
+        </div>
 
-        <button className="relative rounded-lg border border-[#EEEEEE] p-3 hover:bg-gray-50">
-          <Bell size={19} className="text-[#555555]" />
-
+        <button
+          type="button"
+          aria-label="Notifications"
+          className="relative rounded-full p-2 text-gray-500 hover:bg-gray-100"
+        >
+          <Bell size={20} />
           <span className="absolute right-2 top-2 h-2 w-2 rounded-full bg-[#F28B68]" />
         </button>
 
-        <button className="flex items-center gap-2 rounded-lg border border-[#EEEEEE] px-3 py-2 hover:bg-gray-50">
-          <div className="flex h-8 w-8 items-center justify-center rounded-full bg-[#F8D9CC] text-sm font-semibold text-[#9C543A]">
+        <div className="flex items-center gap-2">
+          <div className="flex h-9 w-9 items-center justify-center rounded-full bg-[#F28B68] font-semibold text-[#202020]">
             V
           </div>
 
-          <ChevronDown size={15} className="text-gray-500" />
-        </button>
+          <div className="hidden sm:block">
+            <p className="text-sm font-medium text-[#202020]">User</p>
+            <p className="text-xs text-gray-400">Workspace Admin</p>
+          </div>
 
+          <ChevronDown size={16} className="text-gray-400" />
+        </div>
       </div>
     </header>
   );

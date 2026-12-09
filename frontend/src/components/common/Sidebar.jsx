@@ -1,109 +1,80 @@
 
+import { NavLink } from "react-router-dom";
 import {
   Scale,
-  Home,
+  LayoutDashboard,
   FileText,
   Folder,
   MessageSquare,
   ShieldAlert,
-  ListChecks,
   GitCompare,
   FileBarChart,
   Settings,
-  ChevronRight,
+  ListChecks,
 } from "lucide-react";
 
-import { NavLink } from "react-router-dom";
-
 const navigation = [
-  {
-    title: "MAIN MENU",
-    items: [
-      { name: "Dashboard", path: "/", icon: Home },
-      { name: "Documents", path: "/documents", icon: FileText },
-      { name: "Deal Rooms", path: "/deal-rooms", icon: Folder },
-      { name: "AI Workspace", path: "/ai-workspace", icon: MessageSquare },
-    ],
-  },
-  {
-    title: "LEGAL INTELLIGENCE",
-    items: [
-      { name: "Clause Intelligence", path: "/clauses", icon: Scale },
-      { name: "Risk Analysis", path: "/risk-analysis", icon: ShieldAlert },
-      { name: "Obligations", path: "/obligations", icon: ListChecks },
-      { name: "Comparisons", path: "/comparisons", icon: GitCompare },
-      { name: "Reports", path: "/reports", icon: FileBarChart },
-    ],
-  },
+  { name: "Dashboard", path: "/", icon: LayoutDashboard },
+  { name: "Documents", path: "/documents", icon: FileText },
+  { name: "Deal Rooms", path: "/deal-rooms", icon: Folder },
+  { name: "AI Workspace", path: "/ai-workspace", icon: MessageSquare },
+  { name: "Clause Library", path: "/clauses", icon: ListChecks },
+  { name: "Risk Analysis", path: "/risk-analysis", icon: ShieldAlert },
+  { name: "Obligations", path: "/obligations", icon: ListChecks },
+  { name: "Comparisons", path: "/comparisons", icon: GitCompare },
+  { name: "Reports", path: "/reports", icon: FileBarChart },
 ];
 
 function Sidebar() {
   return (
-    <aside className="flex w-[250px] shrink-0 flex-col bg-[#202020] px-4 py-5 text-white">
-
-      {/* Brand */}
-      <div className="mb-10 flex items-center gap-3 px-2">
-        <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#F28B68]">
-          <Scale size={21} className="text-white" />
+    <aside className="flex min-h-screen w-64 shrink-0 flex-col bg-[#202020] px-4 py-6 text-white">
+      <div className="mb-10 flex items-center gap-3 px-3">
+        <div className="rounded-lg bg-[#F28B68] p-2 text-[#202020]">
+          <Scale size={22} />
         </div>
 
         <div>
-          <h1 className="font-serif text-2xl tracking-wide">
-            LegalLens
-          </h1>
-          <p className="text-[10px] tracking-[2px] text-gray-400">
-            LEGAL INTELLIGENCE
-          </p>
+          <h1 className="font-serif text-xl font-semibold">LegalLens</h1>
+          <p className="text-xs text-gray-400">Legal Intelligence</p>
         </div>
       </div>
 
-      {/* Navigation */}
-      <div className="flex-1 space-y-8">
-        {navigation.map((section) => (
-          <div key={section.title}>
-            <p className="mb-3 px-3 text-[10px] font-semibold tracking-[1.5px] text-gray-500">
-              {section.title}
-            </p>
+      <p className="mb-3 px-3 text-xs font-semibold uppercase tracking-wider text-gray-500">
+        Workspace
+      </p>
 
-            <div className="space-y-1">
-              {section.items.map((item) => {
-                const Icon = item.icon;
+      <nav className="flex-1 space-y-1">
+        {navigation.map((item) => {
+          const Icon = item.icon;
 
-                return (
-                  <NavLink
-                    key={item.path}
-                    to={item.path}
-                    end={item.path === "/"}
-                    className={({ isActive }) =>
-                      `flex items-center gap-3 rounded-lg px-3 py-3 text-sm transition-all ${
-                        isActive
-                          ? "bg-white font-medium text-[#202020]"
-                          : "text-gray-400 hover:bg-[#303030] hover:text-white"
-                      }`
-                    }
-                  >
-                    <Icon size={18} />
-                    <span>{item.name}</span>
-                    {item.path === "/" && (
-                      <ChevronRight size={15} className="ml-auto" />
-                    )}
-                  </NavLink>
-                );
-              })}
-            </div>
-          </div>
-        ))}
-      </div>
+          return (
+            <NavLink
+              key={item.path}
+              to={item.path}
+              end={item.path === "/"}
+              className={({ isActive }) =>
+                `flex items-center gap-3 rounded-lg px-3 py-3 text-sm transition ${
+                  isActive
+                    ? "bg-white font-semibold text-[#202020]"
+                    : "text-gray-300 hover:bg-[#333333] hover:text-white"
+                }`
+              }
+            >
+              <Icon size={18} />
+              {item.name}
+            </NavLink>
+          );
+        })}
+      </nav>
 
-      {/* Settings */}
-      <div className="border-t border-white/10 pt-4">
+      <div className="mt-6 border-t border-gray-700 pt-5">
         <NavLink
           to="/settings"
           className={({ isActive }) =>
             `flex items-center gap-3 rounded-lg px-3 py-3 text-sm ${
               isActive
                 ? "bg-white text-[#202020]"
-                : "text-gray-400 hover:bg-[#303030] hover:text-white"
+                : "text-gray-300 hover:bg-[#333333]"
             }`
           }
         >
@@ -111,9 +82,10 @@ function Sidebar() {
           Settings
         </NavLink>
 
-        <p className="mt-5 px-3 text-[10px] text-gray-600">
-          LEGALLENS v1.0
-        </p>
+        <div className="mt-6 rounded-lg bg-[#2B2B2B] p-3">
+          <p className="text-sm font-medium">LegalLens Workspace</p>
+          <p className="mt-1 text-xs text-gray-400">Free development plan</p>
+        </div>
       </div>
     </aside>
   );
